@@ -1,11 +1,20 @@
-<div align="center">
+# 🇩🇿 Z-CORE_MCLDZ v2.0.0
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Forge d'Agents IA Souveraine Algérienne - Zero Trust Native**
 
-  <h1>Built with AI Studio</h2>
+De l'idée à l'empire en 48h. 0 dépendance externe.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## [ZERO TRUST] CARACTÉRISTIQUES
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+- **0 Dépendance** : 100% Python stdlib
+- **Audit SHA256** : Vérification d'intégrité à chaque démarrage
+- **ACL Native** : Contrôle d'accès intégré
+- **Dashboard Live** : Interface HTML sans framework
+- **Forge Auto** : Génère des startups complètes en 1 commande
 
-</div>
+## [DEMARRAGE RAPIDE]
+
+```bash
+git clone https://github.com/milyes/MCL_MILYES.git
+cd MCL_MILYES
+python plateforme.py
