@@ -1,0 +1,31 @@
+ash                                        cat > Lancer_bin.html << 'HTML'                <!DOCTYPE html>                                <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">                              <title>SAHBI S.A. - Lancer_bin.html</title>    <style>body{background:#0a0f0d;color:#ecfdf5;font-family:sans-serif;padding:24px}button{padding:8px 12px;margin:4px;border-radius:8px;border:0;cursor:pointer;background:#10b981;color:#fff}select{padding:8px;border-radius:8px}</style>
+</head><body>
+<h1>SAHBI S.A. · Lancer_bin.html</h1>          <p id="c">114 Sourates prêtes</p>              <div>
+<select id="lang"><option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option></select>
+<button id="prev">⏮</button><button id="play">▶ Auto</button><button id="next">⏭</button>
+<label><input type="checkbox" id="cc" checked> CC</label>
+</div>
+<p id="title"></p>
+<audio id="au" controls autoplay></audio>
+<p id="sub" style="background:#1f2937;padding:12px;border-radius:8px;min-height:20px"></p>
+<script>
+const tr={fr:["Al-Fatiha","Al-Baqara"],ar:["الفاتحة","البقرة"],en:["Al-Fatiha","Al-Baqarah"]};
+const subs={fr:"Lecture automatique - Sourate ",ar:"تشغيل تلقائي - سورة ",en:"Autoplay - Surah "};
+let idx=0, lang="fr", auto=true;
+const au=document.getElementById("au"), title=document.getElementById("title"), sub=document.getElementById("sub");
+function load(i){
+  const id=String(i+1).padStart(3,"0");
+  au.src=`https://server7.mp3quran.net/shur/${id}.mp3`;
+  title.textContent=`${id} - ${tr[lang][i]||"Sourate "+id}`;
+  sub.textContent=document.getElementById("cc").checked? subs[lang]+id+" - "+(tr[lang][i]||""): "";
+  document.getElementById("c").textContent="114 Sourates chargées";
+}
+document.getElementById("lang").onchange=e=>{lang=e.target.value; load(idx);};
+document.getElementById("prev").onclick=()=>{idx=(idx-1+114)%114; load(idx); au.play();};
+document.getElementById("next").onclick=()=>{idx=(idx+1)%114; load(idx); au.play();};
+document.getElementById("play").onclick=()=>{auto=!auto; document.getElementById("play").textContent=auto?"⏸ Auto":"▶️ Auto"; if(auto) au.play();};
+document.getElementById("cc").onchange=()=> load(idx);
+au.onended=()=>{ if(auto){ idx=(idx+1)%114; load(idx); au.play(); } };
+load(0);
+</script>
+</body></html>
